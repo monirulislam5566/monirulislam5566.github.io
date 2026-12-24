@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangla All Caption | বাংলা অল ক্যাপশন ও স্ট্যাটাস</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fa; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --brand: #0d9488; --brand-soft: #f0fdfa; --border: #e2e8f0; --accent: #0284c7;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+    body.dark {
+      --bg: #0b1120; --card: #111827; --text: #f8fafc; --muted: #94a3b8;
+      --brand: #14b8a6; --brand-soft: #132a2e; --border: #1e293b; --accent: #38bdf8;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Hind Siliguri", system-ui, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.75; transition: 0.25s;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .logo-badge {
+      width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--brand);
+      background: var(--brand-soft); color: var(--brand); display: grid; place-items: center;
+      font-weight: 800; font-size: 1.15rem;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-bn { font-size: 1.12rem; font-weight: 700; }
+    .logo-en { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 10px; padding: 7px 11px; cursor: pointer; font-size: 0.92rem;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 16px 14px 28px; }
+    .hero {
+      background: linear-gradient(135deg, var(--card), var(--brand-soft));
+      border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .hero p { margin: 0; color: var(--muted); }
+    .search-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    input, textarea, select {
+      padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-family: inherit; font-size: 0.96rem;
+    }
+    input { flex: 1; min-width: 200px; }
+    .random-btn {
+      border: 0; border-radius: 12px; padding: 11px 14px;
+      background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+    }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; scrollbar-width: none; }
+    .chip {
+      white-space: nowrap; border: 1px solid var(--border); background: var(--card);
+      color: var(--text); padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; cursor: pointer;
+    }
+    .chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .banner {
+      background: var(--card); border: 1.5px solid var(--accent); border-radius: 14px;
+      padding: 11px 14px; text-align: center; font-weight: 700; color: var(--accent);
+      margin-bottom: 14px; box-shadow: var(--shadow);
+    }
+    .caption-card, .request-box {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--brand);
+      border-radius: 14px; padding: 15px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .request-box { border-left-color: var(--accent); margin-top: 18px; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .text { font-size: 1.08rem; margin-bottom: 12px; }
+    .card-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 0; border-radius: 9px; padding: 7px 13px; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer;
+    }
+    .copy-btn { background: var(--brand); color: #fff; }
+    .copy-btn.copied { background: #16a34a; }
+    .sec-btn { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .sec-btn.active { border-color: var(--brand); color: var(--brand); font-weight: 700; }
+    .req-grid { display: grid; gap: 10px; margin-top: 10px; }
+    .req-note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    footer {
+      max-width: 780px; margin: 16px auto 34px; padding: 16px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; text-align: center; color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    footer strong { color: var(--text); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.92rem; opacity: 0; transition: 0.25s; z-index: 50;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo-wrap" href="#">
+      <div class="logo-badge">“”</div>
+      <div class="logo-text">
+        <span class="logo-bn">বাংলা অল ক্যাপশন</span>
+        <span class="logo-en">BanglaAllCaption.com</span>
+      </div>
+    </a>
+    <button class="icon-btn" id="themeBtn" title="থিম">🌙</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Bangla All Caption | সেরা বাংলা ক্যাপশন ও স্ট্যাটাস</h1>
+      <p>সেলফি, আড্ডা, মুড বা মনের অনুভূতির জন্য সেরা বাংলা ক্যাপশন খুঁজে নিন এবং এক ক্লিকে কপি করুন।</p>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="ক্যাপশন খুঁজুন..." />
+        <button class="random-btn" id="randomBtn">🎲 র‍্যান্ডম</button>
+      </div>
+    </section>
+
+    <div class="chips" id="chips"></div>
+    <div class="banner">বাংলা অল ক্যাপশন ২০২৬ | সেরা কালেকশন</div>
+    <section id="list"></section>
+
+    <section class="request-box" id="requestSection">
+      <h2 style="margin:0 0 4px; font-size:1.18rem;">কোন ধরনের ক্যাপশন চান? মন্তব্য / রিকোয়েস্ট করুন</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.92rem;">আপনার পছন্দের মুড বা লাইনের কথা লিখে পাঠান—পরের আপডেটে যোগ করা হবে।</p>
+      <form class="req-grid" id="reqForm">
+        <select id="reqCat">
+          <option value="মুড ও সেলফি">মুড ও সেলফি</option>
+          <option value="বন্ধুত্ব">বন্ধুত্ব</option>
+          <option value="অ্যাটিটিউড">অ্যাটিটিউড</option>
+          <option value="ভালোবাসা">ভালোবাসা</option>
+          <option value="স্যাড / ইমোশনাল">স্যাড / ইমোশনাল</option>
+        </select>
+        <textarea id="reqMsg" rows="3" placeholder="যেমন: বন্ধুদের ট্রিপ বা রাতের বৃষ্টির ক্যাপশন চাই..." required></textarea>
+        <button class="btn copy-btn" type="submit">রিকোয়েস্ট পাঠান</button>
+      </form>
+      <div class="req-note" id="reqStatus">নোট: এখন এটি লোকালি সেভ হচ্ছে। সবার রিকোয়েস্ট একসাথে পেতে Formspree/Google Form লিংক যুক্ত করা যাবে।</div>
+    </section>
+  </main>
+
+  <footer>
+    <div>Owner &amp; Curator: <strong>মো: মনিরুল ইসলাম</strong></div>
+    <div style="margin-top:4px;">© 2026 Bangla All Caption — All rights reserved.</div>
+  </footer>
+
+  <div class="toast" id="toast">কপি হয়েছে!</div>
+
+  <script>
+    const categories = [
+      { id: "all", name: "সব" }, { id: "saved", name: "সেভ করা ★" },
+      { id: "mood", name: "মুড ও সেলফি" }, { id: "friendship", name: "বন্ধুত্ব" },
+      { id: "attitude", name: "অ্যাটিটিউড" }, { id: "love", name: "ভালোবাসা" }
+    ];
+    const captions = [
+      { id: 1, cat: "mood", label: "মুড ও সেলফি", text: "আজকের দিনটা খুব সাধারণ ছিল, তবুও ছবিটা দেখে মনে হচ্ছে একটু বেশিই সুন্দর কেটেছে। ✨" },
+      { id: 2, cat: "friendship", label: "বন্ধুত্ব", text: "কিছু আড্ডা ক্যামেরায় ধরা পড়ে না, কিন্তু সারাজীবন মনে থেকে যায়।" },
+      { id: 3, cat: "attitude", label: "অ্যাটিটিউড", text: "নিজের মতো থাকাই সবচেয়ে বড় স্টাইল, ভিড়ে মিশে যাওয়ার দরকার নেই।" },
+      { id: 4, cat: "love", label: "ভালোবাসা", text: "হাজার ভিড়ের মাঝেও যার উপস্থিতি মনটাকে শান্ত করে দেয়, সে-ই বিশেষ।" },
+      { id: 5, cat: "mood", label: "মুড ও সেলফি", text: "নিজের হাসিটা ধরে রাখুন, এটাই সবচেয়ে দামি ফিল্টার।" }
+    ];
+
+    let activeCat = "all";
+    let savedIds = JSON.parse(localStorage.getItem("savedCaptions") || "[]");
+    let reactions = JSON.parse(localStorage.getItem("captionReactions") || "{}");
+
+    const chipsEl = document.getElementById("chips");
+    const listEl = document.getElementById("list");
+    const searchEl = document.getElementById("searchInput");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 1600);
+    }
+    function renderChips() {
+      chipsEl.innerHTML = categories.map(c =>
+        `<button class="chip ${activeCat === c.id ? "active" : ""}" onclick="pickCat('${c.id}')">${c.name}</button>`
+      ).join("");
+    }
+    function pickCat(id) { activeCat = id; renderChips(); render(); }
+    function toggleSave(id) {
+      savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : [...savedIds, id];
+      localStorage.setItem("savedCaptions", JSON.stringify(savedIds));
+      render(); showToast("সেভ লিস্ট আপডেট হয়েছে");
+    }
+    function react(id, type) {
+      reactions[id] = reactions[id] || { love: 0, funny: 0, like: 0 };
+      reactions[id][type] += 1;
+      localStorage.setItem("captionReactions", JSON.stringify(reactions));
+      render(); showToast("রিঅ্যাকশন যুক্ত হয়েছে");
+    }
+
+    function render(customList = null) {
+      const q = searchEl.value.trim().toLowerCase();
+      const rows = customList || captions.filter(item => {
+        const catOk = activeCat === "all" ? true : activeCat === "saved" ? savedIds.includes(item.id) : item.cat === activeCat;
+        const qOk = !q || item.text.toLowerCase().includes(q) || item.label.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      listEl.innerHTML = rows.map(item => {
+        const r = reactions[item.id] || { love: 0, funny: 0, like: 0 };
+        const isSaved = savedIds.includes(item.id);
+        return `
+          <article class="caption-card">
+            <div class="meta"><span>${item.label}</span><span>#${item.id}</span></div>
+            <div class="text">${item.text}</div>
+            <div class="card-btns">
+              <button class="btn copy-btn" onclick="copyText(this, ${JSON.stringify(item.text)})">Copy</button>
+              <button class="btn sec-btn" onclick="shareText(${JSON.stringify(item.text)})">Share</button>
+              <button class="btn sec-btn ${isSaved ? "active" : ""}" onclick="toggleSave(${item.id})">${isSaved ? "★ Saved" : "☆ Save"}</button>
+              <button class="btn sec-btn" onclick="react(${item.id}, 'love')">❤️ ${r.love}</button>
+              <button class="btn sec-btn" onclick="react(${item.id}, 'funny')">😂 ${r.funny}</button>
+              <button class="btn sec-btn" onclick="react(${item.id}, 'like')">👍 ${r.like}</button>
+            </div>
+          </article>
+        `;
+      }).join("") || "<p>কোনো ক্যাপশন পাওয়া যায়নি।</p>";
+    }
+
+    async function copyText(btn, text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const old = btn.textContent; btn.textContent = "Copied!"; btn.classList.add("copied");
+        showToast("ক্লিপবোর্ডে কপি হয়েছে!");
+        setTimeout(() => { btn.textContent = old; btn.classList.remove("copied"); }, 1400);
+      } catch { showToast("কপি করা যায়নি"); }
+    }
+    async function shareText(text) {
+      if (navigator.share) { try { await navigator.share({ text }); } catch {} }
+      else copyText(document.createElement("button"), text);
+    }
+
+    document.getElementById("reqForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const list = JSON.parse(localStorage.getItem("captionRequests") || "[]");
+      list.push({ cat: reqCat.value, msg: reqMsg.value.trim(), time: new Date().toISOString() });
+      localStorage.setItem("captionRequests", JSON.stringify(list));
+      reqMsg.value = "";
+      document.getElementById("reqStatus").textContent = `ধন্যবাদ! আপনার রিকোয়েস্ট সেভ হয়েছে (মোট: ${list.length}টি)।`;
+      showToast("রিকোয়েস্ট পাঠানো হয়েছে");
+    });
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      const pick = captions[Math.floor(Math.random() * captions.length)];
+      render([pick]); showToast("র‍্যান্ডম ক্যাপশন দেখানো হচ্ছে");
+    });
+    document.getElementById("themeBtn").addEventListener("click", (e) => {
+      document.body.classList.toggle("dark");
+      e.target.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+    searchEl.addEventListener("input", () => render());
+    renderChips(); render();
+  </script>
+</body>
+</html>
+<section id="comments" style="max-width:900px;margin:32px auto;padding:0 16px;">
+  <script src="https://giscus.app/client.js"
+        data-repo="monirulislam5566/monirulislam5566.github.io"
+        data-repo-id="R_kgDOWgpogQ"
+        <section id="comments" style="max-width:900px;margin:32px auto;padding:0 16px;">
+  <script src="https://giscus.app/client.js" data-repo="monirulislam5566/monirulislam5566.github.io" data-repo-id="R_kgDOWgpogQ" data-category="General" data-category-id="DIC_kwDOWgpogc4DOSrN" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async></script>
+</section>
