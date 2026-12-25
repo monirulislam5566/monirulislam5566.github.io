@@ -239,15 +239,7 @@
       else copyText(document.createElement("button"), text);
     }
 
-    document.getElementById("reqForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const list = JSON.parse(localStorage.getItem("captionRequests") || "[]");
-      list.push({ cat: reqCat.value, msg: reqMsg.value.trim(), time: new Date().toISOString() });
-      localStorage.setItem("captionRequests", JSON.stringify(list));
-      reqMsg.value = "";
-      document.getElementById("reqStatus").textContent = `ধন্যবাদ! আপনার রিকোয়েস্ট সেভ হয়েছে (মোট: ${list.length}টি)।`;
-      showToast("রিকোয়েস্ট পাঠানো হয়েছে");
-    });
+
 
     document.getElementById("randomBtn").addEventListener("click", () => {
       const pick = captions[Math.floor(Math.random() * captions.length)];
